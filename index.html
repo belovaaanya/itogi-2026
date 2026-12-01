@@ -1158,6 +1158,83 @@ a { color: var(--fg); }
 .bubble .bq figcaption { margin-top: auto; padding: 20px 0 0; font-size: 13px; font-weight: 400; color: var(--text-2); }
 .bubble .bq figcaption::before { content: none; }
 .bubble.praise-b .bq figcaption img { width: 28px; height: 28px; }
+
+/* pains: plain columns, the quote below is the only card */
+.pain-card { background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0; border-top: 1px solid var(--line) !important; padding: 18px 4px 0; min-height: 0; }
+.pain-card:nth-child(even) { margin-top: 0; }
+.pain-cards { gap: 24px; }
+
+/* cycle: snake order with arrows and a return loop */
+.cycle { position: relative; column-gap: 28px; row-gap: 28px; }
+.cy::before { font-size: 14px; color: var(--fg); top: 16px; right: 18px; }
+.cy::after { position: absolute; font: 400 16px/1 var(--font); color: var(--muted); }
+.cycle > .cy:nth-child(1)::after, .cycle > .cy:nth-child(2)::after, .cycle > .cy:nth-child(3)::after { content: "→"; right: -22px; top: 50%; transform: translateY(-50%); }
+.cycle > .cy:nth-child(4)::after { content: "↓"; bottom: -24px; left: 50%; transform: translateX(-50%); }
+.cycle > .cy:nth-child(5)::after, .cycle > .cy:nth-child(6)::after, .cycle > .cy:nth-child(7)::after { content: "←"; left: -22px; top: 50%; transform: translateY(-50%); }
+.cycle > .cy:nth-child(5) { grid-column: 4; grid-row: 2; }
+.cycle > .cy:nth-child(6) { grid-column: 3; grid-row: 2; }
+.cycle > .cy:nth-child(7) { grid-column: 2; grid-row: 2; }
+.cycle > .cy:nth-child(8) { grid-column: 1; grid-row: 2; }
+.cy-loop { grid-column: 2 / 5; grid-row: 3; margin: -16px 12% 0; height: 30px; border: 1px dashed var(--muted); border-top: 0; border-radius: 0 0 18px 18px; position: relative; opacity: .8; }
+.cy-loop span { position: absolute; left: 50%; bottom: -10px; transform: translateX(-50%); padding: 0 10px; background: var(--bg); font-size: 12px; color: var(--text-2); white-space: nowrap; }
+@media (max-width: 860px) {
+  .cycle > .cy:nth-child(n) { grid-column: auto; grid-row: auto; }
+  .cy::after, .cycle > .cy:nth-child(n)::after { content: none; }
+  .cy-loop { display: none; }
+}
+
+/* done chips: green pill */
+.done { color: var(--green); background: var(--green-soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--green) 55%, transparent); }
+.done::before { color: var(--green); }
+
+/* pipeline: same cards as end-to-end steps */
+.pipe { gap: 12px; }
+.ps, .ps.mine { padding: 18px 16px; border-radius: 24px; background: var(--surface); border: var(--surface-line); box-shadow: var(--surface-shadow); min-height: 150px; }
+.ps .n { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; color: var(--text-2); box-shadow: inset 0 0 0 1px var(--g-line); }
+.ps.mine .n { background: var(--fg); color: var(--bg); box-shadow: none; }
+.ps b { font-family: var(--font-display); font-weight: 600; font-size: 14px; letter-spacing: -.01em; }
+.ps span:not(.n) { font-size: 12.5px; color: var(--text-2); }
+.ps.mine span:not(.n) { color: var(--fg); }
+
+/* CX facts: no rule above the first item */
+.facts { border-top: 0; }
+.facts li:first-child { padding-top: 0; }
+
+/* reporting formats + deeds: same card as the seven-role steps */
+.fmts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.step.fmt { min-height: 0; gap: 8px; }
+.step.fmt h3 { font-family: var(--font-display); font-weight: 600; font-size: 17px; letter-spacing: -.02em; }
+.step.fmt p, .card.deed p { font-size: 13.5px; color: var(--text-2); line-height: 1.4; }
+.card.deed { padding: 20px; border-radius: 24px; gap: 8px; }
+.card.deed h3 { font-family: var(--font-display); font-weight: 600; font-size: 17px; letter-spacing: -.02em; line-height: 1.25; }
+.topics .chip i { font-style: normal; color: var(--muted); margin-left: 8px; }
+@media (max-width: 900px) { .fmts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .fmts { grid-template-columns: 1fr; } }
+
+/* micro-motion: glows breathe slightly, cards lift on hover */
+@keyframes glow-breathe { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
+@keyframes glow-breathe-soft { 0%, 100% { opacity: .35; } 50% { opacity: .55; } }
+.e2e::before, .tree-card::before, .bubbles::before { animation: glow-breathe 6s ease-in-out infinite; }
+.bubbles::before { animation-delay: -2s; }
+.tree-card::before { animation-delay: -4s; }
+.bubble .bq::after { animation: glow-breathe-soft 5s ease-in-out infinite; }
+.bubble.b2 .bq::after { animation-delay: -1.7s; } .bubble.b3 .bq::after { animation-delay: -3.3s; }
+.stat.hot b { animation: num-glow 4s ease-in-out infinite; }
+@keyframes num-glow { 0%, 100% { text-shadow: 0 0 22px var(--indigo-2); } 50% { text-shadow: 0 0 36px var(--indigo-2); } }
+@media (hover: hover) and (pointer: fine) {
+  .card.step, .ps, .cy, .dir, .card.deed { transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out); }
+  .card.step:hover, .ps:hover, .cy:hover, .card.deed:hover { transform: translateY(-3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .e2e::before, .tree-card::before, .bubbles::before, .bubble .bq::after, .stat.hot b { animation: none; }
+  .card.step, .ps, .cy, .card.deed { transition: none; }
+}
+.beam { animation: glow-breathe 7s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .beam { animation: none; } }
+.pipe { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ps, .ps.mine { min-height: 130px; gap: 10px; }
+.ps b { font-size: 15px; }
+@media (max-width: 560px) { .pipe { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
 
 <main class="wrap">
@@ -1242,7 +1319,7 @@ a { color: var(--fg); }
     <figure class="tree-card dd-card">
       <figcaption class="sw-cap">Цикл одной правки</figcaption>
       <p class="cy-kb"><b>Правила задаю я</b>Структура проекта, правила и пайплайн записаны в 26 документах и 62 решениях. Я ставлю задачу свободным текстом — агенты раскладывают её по циклу и сами фиксируют решение в журнале и базе знаний</p>
-      <ol class="cycle"><li class="cy me"><span class="cy-role">Я</span><b>Встреча</b><span class="cy-d">записываю каждую просьбу: кто, когда, что · 565 записей</span></li><li class="cy ag"><span class="cy-role">Агент</span><b>Оценка</b><span class="cy-d">предлагает вклад × трудоёмкость, я подтверждаю · 252 задачи</span></li><li class="cy me"><span class="cy-role">Я</span><b>ТЗ</b><span class="cy-d">пишу постановку и критерии готовности</span></li><li class="cy me"><span class="cy-role">Я</span><b>Макет</b><span class="cy-d">собираю экран в Figma на токенах</span></li><li class="cy ag"><span class="cy-role">Агент-разработчик</span><b>Код</b><span class="cy-d">пишет по ТЗ, макету, навыкам дизайна и текстов</span></li><li class="cy t"><span class="cy-role">Автотесты</span><b>1635 тестов</b><span class="cy-d">и намеренные поломки: тест, который не падает, переписывается</span></li><li class="cy ag"><span class="cy-role">Агент-ревьюер</span><b>Ревью</b><span class="cy-d">второй агент, без самопроверки · не прошло → обратно в код</span></li><li class="cy ok"><span class="cy-role">Я</span><b>Релиз</b><span class="cy-d">демо в двух темах, запись «было → стало»</span></li></ol>
+      <ol class="cycle"><li class="cy me"><span class="cy-role">Я</span><b>Встреча</b><span class="cy-d">записываю каждую просьбу: кто, когда, что · 565 записей</span></li><li class="cy ag"><span class="cy-role">Агент</span><b>Оценка</b><span class="cy-d">предлагает вклад × трудоёмкость, я подтверждаю · 252 задачи</span></li><li class="cy me"><span class="cy-role">Я</span><b>ТЗ</b><span class="cy-d">пишу постановку и критерии готовности</span></li><li class="cy me"><span class="cy-role">Я</span><b>Макет</b><span class="cy-d">собираю экран в Figma на токенах</span></li><li class="cy ag"><span class="cy-role">Агент-разработчик</span><b>Код</b><span class="cy-d">пишет по ТЗ, макету, навыкам дизайна и текстов</span></li><li class="cy t"><span class="cy-role">Автотесты</span><b>1635 тестов</b><span class="cy-d">и намеренные поломки: тест, который не падает, переписывается</span></li><li class="cy ag"><span class="cy-role">Агент-ревьюер</span><b>Ревью</b><span class="cy-d">второй агент, без самопроверки · не прошло → обратно в код</span></li><li class="cy ok"><span class="cy-role">Я</span><b>Релиз</b><span class="cy-d">демо в двух темах, запись «было → стало»</span></li><li class="cy-loop" aria-hidden="true"><span>не прошло ревью — обратно в код</span></li></ol>
       <div class="guar">
         <div><b>Правки не ломают старое</b><span>все цифры считает одно ядро, тест архитектуры роняет сборку при нарушении слоёв</span></div>
         <div><b>Каждая правка — из просьбы</b><span>в журнале видно, кто и на какой встрече её дал и что она отменяет</span></div>
@@ -1326,28 +1403,13 @@ a { color: var(--fg); }
 
   <section class="section">
     <header><span class="eyebrow">С 2022 года</span><h2>Данные, расчёты и слайды — <b>сама</b>, до лета 2026 одна</h2></header>
-    <figure class="anatomy-card dd-card">
-      <figcaption class="sw-cap">Как устроен мой аналитический слайд · схема без данных</figcaption>
-      <div class="anatomy-wrap"><svg viewBox="0 0 760 276" role="img" aria-label="Схема аналитического слайда: ряд VOC с событиями, частотность жалоб по типам и выводы по периодам" class="anatomy">
-  <text x="16" y="76" class="sv-lab">VOC по дням</text><text x="16" y="92" class="sv-sub">с подписанными</text><text x="16" y="106" class="sv-sub">событиями</text>
-  <text x="16" y="168" class="sv-lab">Жалобы по типам</text><text x="16" y="184" class="sv-sub">что стоит</text><text x="16" y="198" class="sv-sub">за просадкой</text>
-  <text x="16" y="238" class="sv-lab">Вывод</text><text x="16" y="254" class="sv-sub">по периодам</text>
-  <line x1="236.0" x2="236.0" y1="30" y2="112" class="sv-ev"/><text x="240.0" y="38" class="sv-evt">сбой</text><line x1="316.0" x2="316.0" y1="30" y2="112" class="sv-ev"/><text x="320.0" y="38" class="sv-evt">релиз</text><line x1="386.0" x2="386.0" y1="30" y2="112" class="sv-ev"/><text x="390.0" y="38" class="sv-evt">раскатка</text><line x1="486.0" x2="486.0" y1="30" y2="112" class="sv-ev"/><text x="490.0" y="38" class="sv-evt">инцидент</text>
-  <polyline points="176.0,67.9 186.0,68.8 196.0,77.6 206.0,73.0 216.0,80.5 226.0,79.8 236.0,98.7 246.0,103.9 256.0,75.4 266.0,78.5 276.0,72.0 286.0,69.7 296.0,70.8 306.0,72.6 316.0,61.3 326.0,59.8 336.0,62.4 346.0,64.6 356.0,59.2 366.0,56.8 376.0,64.2 386.0,72.3 396.0,83.8 406.0,61.4 416.0,62.4 426.0,65.0 436.0,70.3 446.0,79.2 456.0,74.1 466.0,80.9 476.0,82.9 486.0,80.4 496.0,82.4 506.0,75.8 516.0,74.3 526.0,74.0 536.0,77.1 546.0,71.2 556.0,66.9 566.0,67.2" class="sv-voc"/>
-  <line x1="168" x2="574" y1="196" y2="196" class="sv-axis"/>
-  <rect x="173.0" y="190.5" width="6" height="5.5" rx="1.5" class="sv-c1"/><rect x="173.0" y="187.2" width="6" height="3.3" rx="1.5" class="sv-c2"/><rect x="173.0" y="185.0" width="6" height="2.2" rx="1.5" class="sv-c3"/><rect x="183.0" y="191.5" width="6" height="4.5" rx="1.5" class="sv-c1"/><rect x="183.0" y="188.8" width="6" height="2.7" rx="1.5" class="sv-c2"/><rect x="183.0" y="187.0" width="6" height="1.8" rx="1.5" class="sv-c3"/><rect x="193.0" y="192.0" width="6" height="4.0" rx="1.5" class="sv-c1"/><rect x="193.0" y="189.6" width="6" height="2.4" rx="1.5" class="sv-c2"/><rect x="193.0" y="188.0" width="6" height="1.6" rx="1.5" class="sv-c3"/><rect x="203.0" y="192.5" width="6" height="3.5" rx="1.5" class="sv-c1"/><rect x="203.0" y="190.4" width="6" height="2.1" rx="1.5" class="sv-c2"/><rect x="203.0" y="189.0" width="6" height="1.4" rx="1.5" class="sv-c3"/><rect x="213.0" y="188.0" width="6" height="8.0" rx="1.5" class="sv-c1"/><rect x="213.0" y="183.2" width="6" height="4.8" rx="1.5" class="sv-c2"/><rect x="213.0" y="180.0" width="6" height="3.2" rx="1.5" class="sv-c3"/><rect x="223.0" y="193.0" width="6" height="3.0" rx="1.5" class="sv-c1"/><rect x="223.0" y="191.2" width="6" height="1.8" rx="1.5" class="sv-c2"/><rect x="223.0" y="190.0" width="6" height="1.2" rx="1.5" class="sv-c3"/><rect x="233.0" y="179.5" width="6" height="16.5" rx="1.5" class="sv-c1"/><rect x="233.0" y="169.6" width="6" height="9.9" rx="1.5" class="sv-c2"/><rect x="233.0" y="163.0" width="6" height="6.6" rx="1.5" class="sv-c3"/><circle cx="240.0" cy="155.0" r="11" class="sv-peak"/><rect x="243.0" y="179.0" width="6" height="17.0" rx="1.5" class="sv-c1"/><rect x="243.0" y="168.8" width="6" height="10.2" rx="1.5" class="sv-c2"/><rect x="243.0" y="162.0" width="6" height="6.8" rx="1.5" class="sv-c3"/><rect x="253.0" y="192.5" width="6" height="3.5" rx="1.5" class="sv-c1"/><rect x="253.0" y="190.4" width="6" height="2.1" rx="1.5" class="sv-c2"/><rect x="253.0" y="189.0" width="6" height="1.4" rx="1.5" class="sv-c3"/><rect x="263.0" y="193.5" width="6" height="2.5" rx="1.5" class="sv-c1"/><rect x="263.0" y="192.0" width="6" height="1.5" rx="1.5" class="sv-c2"/><rect x="263.0" y="191.0" width="6" height="1.0" rx="1.5" class="sv-c3"/><rect x="273.0" y="189.5" width="6" height="6.5" rx="1.5" class="sv-c1"/><rect x="273.0" y="185.6" width="6" height="3.9" rx="1.5" class="sv-c2"/><rect x="273.0" y="183.0" width="6" height="2.6" rx="1.5" class="sv-c3"/><rect x="283.0" y="192.0" width="6" height="4.0" rx="1.5" class="sv-c1"/><rect x="283.0" y="189.6" width="6" height="2.4" rx="1.5" class="sv-c2"/><rect x="283.0" y="188.0" width="6" height="1.6" rx="1.5" class="sv-c3"/><rect x="293.0" y="190.0" width="6" height="6.0" rx="1.5" class="sv-c1"/><rect x="293.0" y="186.4" width="6" height="3.6" rx="1.5" class="sv-c2"/><rect x="293.0" y="184.0" width="6" height="2.4" rx="1.5" class="sv-c3"/><rect x="303.0" y="190.5" width="6" height="5.5" rx="1.5" class="sv-c1"/><rect x="303.0" y="187.2" width="6" height="3.3" rx="1.5" class="sv-c2"/><rect x="303.0" y="185.0" width="6" height="2.2" rx="1.5" class="sv-c3"/><rect x="313.0" y="191.5" width="6" height="4.5" rx="1.5" class="sv-c1"/><rect x="313.0" y="188.8" width="6" height="2.7" rx="1.5" class="sv-c2"/><rect x="313.0" y="187.0" width="6" height="1.8" rx="1.5" class="sv-c3"/><rect x="323.0" y="188.5" width="6" height="7.5" rx="1.5" class="sv-c1"/><rect x="323.0" y="184.0" width="6" height="4.5" rx="1.5" class="sv-c2"/><rect x="323.0" y="181.0" width="6" height="3.0" rx="1.5" class="sv-c3"/><rect x="333.0" y="190.5" width="6" height="5.5" rx="1.5" class="sv-c1"/><rect x="333.0" y="187.2" width="6" height="3.3" rx="1.5" class="sv-c2"/><rect x="333.0" y="185.0" width="6" height="2.2" rx="1.5" class="sv-c3"/><rect x="343.0" y="192.0" width="6" height="4.0" rx="1.5" class="sv-c1"/><rect x="343.0" y="189.6" width="6" height="2.4" rx="1.5" class="sv-c2"/><rect x="343.0" y="188.0" width="6" height="1.6" rx="1.5" class="sv-c3"/><rect x="353.0" y="189.5" width="6" height="6.5" rx="1.5" class="sv-c1"/><rect x="353.0" y="185.6" width="6" height="3.9" rx="1.5" class="sv-c2"/><rect x="353.0" y="183.0" width="6" height="2.6" rx="1.5" class="sv-c3"/><rect x="363.0" y="193.5" width="6" height="2.5" rx="1.5" class="sv-c1"/><rect x="363.0" y="192.0" width="6" height="1.5" rx="1.5" class="sv-c2"/><rect x="363.0" y="191.0" width="6" height="1.0" rx="1.5" class="sv-c3"/><rect x="373.0" y="193.5" width="6" height="2.5" rx="1.5" class="sv-c1"/><rect x="373.0" y="192.0" width="6" height="1.5" rx="1.5" class="sv-c2"/><rect x="373.0" y="191.0" width="6" height="1.0" rx="1.5" class="sv-c3"/><rect x="383.0" y="181.0" width="6" height="15.0" rx="1.5" class="sv-c1"/><rect x="383.0" y="172.0" width="6" height="9.0" rx="1.5" class="sv-c2"/><rect x="383.0" y="166.0" width="6" height="6.0" rx="1.5" class="sv-c3"/><circle cx="390.0" cy="158.0" r="11" class="sv-peak"/><rect x="393.0" y="182.0" width="6" height="14.0" rx="1.5" class="sv-c1"/><rect x="393.0" y="173.6" width="6" height="8.4" rx="1.5" class="sv-c2"/><rect x="393.0" y="168.0" width="6" height="5.6" rx="1.5" class="sv-c3"/><rect x="403.0" y="193.0" width="6" height="3.0" rx="1.5" class="sv-c1"/><rect x="403.0" y="191.2" width="6" height="1.8" rx="1.5" class="sv-c2"/><rect x="403.0" y="190.0" width="6" height="1.2" rx="1.5" class="sv-c3"/><rect x="413.0" y="188.0" width="6" height="8.0" rx="1.5" class="sv-c1"/><rect x="413.0" y="183.2" width="6" height="4.8" rx="1.5" class="sv-c2"/><rect x="413.0" y="180.0" width="6" height="3.2" rx="1.5" class="sv-c3"/><rect x="423.0" y="191.5" width="6" height="4.5" rx="1.5" class="sv-c1"/><rect x="423.0" y="188.8" width="6" height="2.7" rx="1.5" class="sv-c2"/><rect x="423.0" y="187.0" width="6" height="1.8" rx="1.5" class="sv-c3"/><rect x="433.0" y="193.0" width="6" height="3.0" rx="1.5" class="sv-c1"/><rect x="433.0" y="191.2" width="6" height="1.8" rx="1.5" class="sv-c2"/><rect x="433.0" y="190.0" width="6" height="1.2" rx="1.5" class="sv-c3"/><rect x="443.0" y="190.5" width="6" height="5.5" rx="1.5" class="sv-c1"/><rect x="443.0" y="187.2" width="6" height="3.3" rx="1.5" class="sv-c2"/><rect x="443.0" y="185.0" width="6" height="2.2" rx="1.5" class="sv-c3"/><rect x="453.0" y="191.0" width="6" height="5.0" rx="1.5" class="sv-c1"/><rect x="453.0" y="188.0" width="6" height="3.0" rx="1.5" class="sv-c2"/><rect x="453.0" y="186.0" width="6" height="2.0" rx="1.5" class="sv-c3"/><rect x="463.0" y="194.0" width="6" height="2.0" rx="1.5" class="sv-c1"/><rect x="463.0" y="192.8" width="6" height="1.2" rx="1.5" class="sv-c2"/><rect x="463.0" y="192.0" width="6" height="0.8" rx="1.5" class="sv-c3"/><rect x="473.0" y="189.0" width="6" height="7.0" rx="1.5" class="sv-c1"/><rect x="473.0" y="184.8" width="6" height="4.2" rx="1.5" class="sv-c2"/><rect x="473.0" y="182.0" width="6" height="2.8" rx="1.5" class="sv-c3"/><rect x="483.0" y="193.5" width="6" height="2.5" rx="1.5" class="sv-c1"/><rect x="483.0" y="192.0" width="6" height="1.5" rx="1.5" class="sv-c2"/><rect x="483.0" y="191.0" width="6" height="1.0" rx="1.5" class="sv-c3"/><rect x="493.0" y="188.0" width="6" height="8.0" rx="1.5" class="sv-c1"/><rect x="493.0" y="183.2" width="6" height="4.8" rx="1.5" class="sv-c2"/><rect x="493.0" y="180.0" width="6" height="3.2" rx="1.5" class="sv-c3"/><rect x="503.0" y="190.0" width="6" height="6.0" rx="1.5" class="sv-c1"/><rect x="503.0" y="186.4" width="6" height="3.6" rx="1.5" class="sv-c2"/><rect x="503.0" y="184.0" width="6" height="2.4" rx="1.5" class="sv-c3"/><rect x="513.0" y="189.5" width="6" height="6.5" rx="1.5" class="sv-c1"/><rect x="513.0" y="185.6" width="6" height="3.9" rx="1.5" class="sv-c2"/><rect x="513.0" y="183.0" width="6" height="2.6" rx="1.5" class="sv-c3"/><rect x="523.0" y="188.0" width="6" height="8.0" rx="1.5" class="sv-c1"/><rect x="523.0" y="183.2" width="6" height="4.8" rx="1.5" class="sv-c2"/><rect x="523.0" y="180.0" width="6" height="3.2" rx="1.5" class="sv-c3"/><rect x="533.0" y="191.5" width="6" height="4.5" rx="1.5" class="sv-c1"/><rect x="533.0" y="188.8" width="6" height="2.7" rx="1.5" class="sv-c2"/><rect x="533.0" y="187.0" width="6" height="1.8" rx="1.5" class="sv-c3"/><rect x="543.0" y="191.5" width="6" height="4.5" rx="1.5" class="sv-c1"/><rect x="543.0" y="188.8" width="6" height="2.7" rx="1.5" class="sv-c2"/><rect x="543.0" y="187.0" width="6" height="1.8" rx="1.5" class="sv-c3"/><rect x="553.0" y="188.5" width="6" height="7.5" rx="1.5" class="sv-c1"/><rect x="553.0" y="184.0" width="6" height="4.5" rx="1.5" class="sv-c2"/><rect x="553.0" y="181.0" width="6" height="3.0" rx="1.5" class="sv-c3"/><rect x="563.0" y="191.5" width="6" height="4.5" rx="1.5" class="sv-c1"/><rect x="563.0" y="188.8" width="6" height="2.7" rx="1.5" class="sv-c2"/><rect x="563.0" y="187.0" width="6" height="1.8" rx="1.5" class="sv-c3"/>
-  <rect x="176" y="222" width="122" height="34" rx="8" class="sv-box"/><rect x="188" y="234" width="76" height="4" rx="2" class="sv-line"/><rect x="188" y="243" width="49" height="4" rx="2" class="sv-line"/><rect x="310" y="222" width="122" height="34" rx="8" class="sv-box"/><rect x="322" y="234" width="76" height="4" rx="2" class="sv-line"/><rect x="322" y="243" width="49" height="4" rx="2" class="sv-line"/><rect x="444" y="222" width="122" height="34" rx="8" class="sv-box"/><rect x="456" y="234" width="76" height="4" rx="2" class="sv-line"/><rect x="456" y="243" width="49" height="4" rx="2" class="sv-line"/>
-  <text x="590" y="70" class="sv-note">1. Ряд и события</text><text x="590" y="86" class="sv-sub">совпадения видны</text><text x="590" y="100" class="sv-sub">с первого взгляда</text>
-  <text x="590" y="160" class="sv-note">2. Состав жалоб</text><text x="590" y="176" class="sv-sub">пики обведены</text>
-  <text x="590" y="236" class="sv-note">3. Что сказать</text><text x="590" y="252" class="sv-sub">руководству</text>
-</svg></div>
-    </figure>
+    <div class="fmts"><div class="card step fmt"><span class="pc-k">ежемесячно</span><h3>Отчёт VOC НИБ и АБМ</h3><p>динамика к плану, сегменты, проблемы из прямой речи и позитив</p></div><div class="card step fmt"><span class="pc-k">еженедельно</span><h3>Экспресс-отчёты продактам</h3><p>рассылка по функциональным областям, февраль — август</p></div><div class="card step fmt"><span class="pc-k">ежемесячно</span><h3>Синки менеджмента</h3><p>саммари по каналам, статусы, динамика на кастомных слайдах</p></div><div class="card step fmt"><span class="pc-k">по графику</span><h3>Рабочие группы</h3><p>РГ АБМ, НИБ и персонализации: раскатки, инциденты, топ проблем</p></div><div class="card step fmt"><span class="pc-k">ежеквартально</span><h3>Материалы для УК</h3><p>VOC 2.0, роли, антидрайверы и план мероприятий на 2027</p></div><div class="card step fmt"><span class="pc-k">по запросу</span><h3>Правление</h3><p>VOC 2.0, VOC ролей и порядок драйверов, вместе с руководителями</p></div></div>
     <div class="grid2">
       <article class="card deed"><h3>Скрипт раскаток отделяет эффект релиза от соседних</h3><p>VOC по неделям для каждой раскатки и их пересечений. Перешёл в команду</p></article>
       <article class="card deed"><h3>Жалобы на вход: VOC по дням рядом со сбоями</h3><p>Видно, какая проблема ушла, а какая выросла на её месте</p></article>
     </div>
     <div class="topics">
-      <span class="chip grey">Ежемесячные отчёты VOC</span><span class="chip grey">Экспресс-отчёты продактам</span><span class="chip grey">VOC 2.0 и VOC ролей</span><span class="chip grey">Правление и УК</span><span class="chip grey">Раскатки iOS и Android</span><span class="chip grey">Путь новичков НИБ</span><span class="chip grey">Аудит конкурентов АБМ</span><span class="chip grey">Митапы VOC для продактов</span><span class="chip grey">Онбординг UX-аналитика</span>
+      <span class="chip grey">VOC 2.0 и VOC ролей<i>фев — ноя</i></span><span class="chip grey">Путь новичков НИБ<i>март</i></span><span class="chip grey">Аудит конкурентов АБМ<i>июль</i></span><span class="chip grey">Раскатки iOS и Android<i>авг — ноя</i></span><span class="chip grey">Правление и УК<i>ноябрь</i></span>
     </div>
   </section>
 
