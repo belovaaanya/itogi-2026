@@ -1153,6 +1153,11 @@ a { color: var(--fg); }
 .cy { padding: 20px; }
 .cy-kb, .guar div { padding: 18px 20px; }
 .cy.ok { box-shadow: inset 0 0 0 1px var(--green), var(--surface-shadow); }
+/* quotes: author signed inside the card, no tail and no placeholder circles */
+.bubble .bq blockquote { margin-bottom: 0; }
+.bubble .bq figcaption { margin-top: auto; padding: 20px 0 0; font-size: 13px; font-weight: 400; color: var(--text-2); }
+.bubble .bq figcaption::before { content: none; }
+.bubble.praise-b .bq figcaption img { width: 28px; height: 28px; }
 </style>
 
 <main class="wrap">
@@ -1181,14 +1186,15 @@ a { color: var(--fg); }
       <div class="browser">
         <div class="bar">
           <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="addr">voc-dashboard · НИБ · май 2026</span>
+          <span class="addr">voc-dashboard · АБМ · май 2026 · по неделям</span>
           <a class="demo-btn" href="https://belovaaanya.github.io/voc-dashboard-releases/dashboard/" target="_blank" rel="noopener">Живое демо ↗</a>
         </div>
         <div class="shot-wrap">
-          <a class="shot-link" href="https://belovaaanya.github.io/voc-dashboard-releases/dashboard/" target="_blank" rel="noopener"><img src="dashboard-top.jpg" alt="Дашборд VOC НИБ: VOC канала и сегментов к плану, главный вывод, динамика по дням и календарь событий" width="2000" height="1611"></a>
-          <span class="pin" style="left:43%;top:21.5%"></span><span class="tip-c" style="left:46%;top:8.5%"><b>VOC к плану</b>канал и сегменты, дельта к прошлому периоду</span>
-          <span class="pin" style="left:88%;top:41.5%"></span><span class="tip-c" style="left:58%;top:32%"><b>Главный вывод</b>одна причина: драйвер или антидрайвер</span>
-          <span class="pin" style="left:86%;top:60%"></span><span class="tip-c" style="left:56%;top:45%"><b>Календарь событий</b>аварии и раскатки рядом с VOC</span>
+          <a class="shot-link" href="https://belovaaanya.github.io/voc-dashboard-releases/dashboard/" target="_blank" rel="noopener"><img src="dashboard-top.jpg" alt="Дашборд VOC АБМ: VOC канала и сегментов к плану, главный вывод, недельная динамика с коридором плана, календарь событий и антидрайверы" width="2000" height="2500"></a>
+          <span class="pin" style="left:32.5%;top:12%"></span><span class="tip-c" style="left:12%;top:15%"><b>VOC к плану</b>канал и сегменты: в плане или ниже, дельта к прошлому периоду</span>
+          <span class="pin" style="left:86%;top:28%"></span><span class="tip-c" style="left:38%;top:26%"><b>Главный вывод</b>одна причина: драйвер или антидрайвер</span>
+          <span class="pin" style="left:79%;top:38.3%"></span><span class="tip-c" style="left:42%;top:41.5%"><b>Календарь событий</b>аварии и раскатки рядом с VOC</span>
+          <span class="pin" style="left:34.5%;top:74.8%"></span><span class="tip-c" style="left:10%;top:64%"><b>Антидрайверы</b>триггеры по неделям: ниже, в плане или выше</span>
         </div>
       </div>
       <figcaption>Демо на синтетических данных · <a href="https://belovaaanya.github.io/voc-dashboard-releases/journal/" target="_blank" rel="noopener">журнал проекта ↗</a></figcaption>
@@ -1198,9 +1204,9 @@ a { color: var(--fg); }
   <section class="section" id="dashboard">
     <header><span class="eyebrow">Отзывы</span><h2>Продакты: красиво, удобно и <b>лучше прошлого</b> инструмента</h2></header>
     <div class="bubbles">
-      <figure class="bubble b1"><div class="bq"><span class="qm" aria-hidden="true">“</span><blockquote>Ты очень жёсткую штуку протащила. <em>9999999 полезности и&nbsp;комфорта</em> относительно прошлого инструмента</blockquote></div><figcaption><i></i>Продакт B2B</figcaption></figure>
-      <figure class="bubble b2"><div class="bq"><span class="qm" aria-hidden="true">“</span><blockquote>Это улучшение процесса работы с&nbsp;VOC <em>для всех команд</em></blockquote></div><figcaption><i></i>Продакт B2B</figcaption></figure>
-      <figure class="bubble b3"><div class="bq"><span class="qm" aria-hidden="true">“</span><blockquote>Ссылка сразу открылась, без кучи авторизаций. <em>Буду пользоваться</em></blockquote></div><figcaption><i></i>Продакт B2B</figcaption></figure>
+      <figure class="bubble b1"><div class="bq"><span class="qm" aria-hidden="true">“</span><blockquote>Ты очень жёсткую штуку протащила. <em>9999999 полезности и&nbsp;комфорта</em> относительно прошлого инструмента</blockquote><figcaption>Продакт B2B</figcaption></div></figure>
+      <figure class="bubble b2"><div class="bq"><span class="qm" aria-hidden="true">“</span><blockquote>Это улучшение процесса работы с&nbsp;VOC <em>для всех команд</em></blockquote><figcaption>Продакт B2B</figcaption></div></figure>
+      <figure class="bubble b3"><div class="bq"><span class="qm" aria-hidden="true">“</span><blockquote>Ссылка сразу открылась, без кучи авторизаций. <em>Буду пользоваться</em></blockquote><figcaption>Продакт B2B</figcaption></div></figure>
     </div>
   </section>
 
@@ -1208,7 +1214,7 @@ a { color: var(--fg); }
     <header><span class="eyebrow">Исследование</span><h2>Каждый блок закрывает <b>боль</b> из&nbsp;интервью</h2><p class="sub">Q2: опрос 19 продактов и 5 интервью</p></header>
     
     <div class="pain-cards"><div class="pain-card"><span class="pc-k">Боль 1</span><span class="pc-was">Нет единого окна: данные в разных инструментах</span><span class="pc-arrow" aria-hidden="true">↓</span><b class="pc-now">Метрики, динамика, причины и отзывы на одном экране</b></div><div class="pain-card"><span class="pc-k">Боль 2</span><span class="pc-was">Медленная загрузка и сложные фильтры</span><span class="pc-arrow" aria-hidden="true">↓</span><b class="pc-now">Фильтры по ролям, сегментам и сценариям, срез в ссылке</b></div><div class="pain-card"><span class="pc-k">Боль 3</span><span class="pc-was">Чужие оценки засоряют выдачу</span><span class="pc-arrow" aria-hidden="true">↓</span><b class="pc-now">Клик по дню сужает события, причины и отзывы</b></div><div class="pain-card"><span class="pc-k">Боль 4</span><span class="pc-was">Апдейт раз в неделю, остальное — в бэклог аналитики</span><span class="pc-arrow" aria-hidden="true">↓</span><b class="pc-now">Главный вывод и антидрайверы считаются сразу</b></div></div>
-    <figure class="bubble b2 praise-b"><div class="bq"><span class="qm" aria-hidden="true">“</span><blockquote>Одна из лучших презентаций <em>за время моей работы</em></blockquote></div><figcaption class="praise-who"><img src="parshikov.png" alt="Сергей Паршиков" width="28" height="28"><span>Сергей Паршиков, руководитель департамента, о дискавери Q1</span></figcaption></figure>
+    <figure class="bubble b2 praise-b"><div class="bq"><span class="qm" aria-hidden="true">“</span><blockquote>Одна из лучших презентаций <em>за время моей работы</em></blockquote><figcaption class="praise-who"><img src="parshikov.png" alt="Сергей Паршиков" width="28" height="28"><span>Сергей Паршиков, руководитель департамента, о дискавери Q1</span></figcaption></div></figure>
   </section>
 
   <section class="section">
@@ -1312,9 +1318,9 @@ a { color: var(--fg); }
       </div>
     </div>
     <div class="bubbles small">
-      <figure class="bubble b1"><div class="bq"><span class="qm" aria-hidden="true">“</span><blockquote>Преза огонь. Мы с вами её сделали <em>за такой короткий срок</em></blockquote></div><figcaption><i></i>Руководитель направления</figcaption></figure>
-      <figure class="bubble b3"><div class="bq"><span class="qm" aria-hidden="true">“</span><blockquote>Кайф нереальный. <em>Услада для глаз</em></blockquote></div><figcaption><i></i>Дизайн-лид</figcaption></figure>
-      <figure class="bubble b2"><div class="bq"><span class="qm" aria-hidden="true">“</span><blockquote><em>Очень красиво!</em></blockquote></div><figcaption><i></i>Дизайнер</figcaption></figure>
+      <figure class="bubble b1"><div class="bq"><span class="qm" aria-hidden="true">“</span><blockquote>Преза огонь. Мы с вами её сделали <em>за такой короткий срок</em></blockquote><figcaption>Руководитель направления</figcaption></div></figure>
+      <figure class="bubble b3"><div class="bq"><span class="qm" aria-hidden="true">“</span><blockquote>Кайф нереальный. <em>Услада для глаз</em></blockquote><figcaption>Дизайн-лид</figcaption></div></figure>
+      <figure class="bubble b2"><div class="bq"><span class="qm" aria-hidden="true">“</span><blockquote><em>Очень красиво!</em></blockquote><figcaption>Дизайнер</figcaption></div></figure>
     </div>
   </section>
 
