@@ -1147,6 +1147,12 @@ a { color: var(--fg); }
 .cy-kb b { font-family: var(--font-display); font-weight: 600; font-size: 15px; color: var(--fg); margin: 0; }
 .topics .chip { display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 400; color: var(--text-2); background: var(--g-fill); box-shadow: inset 0 0 0 1px var(--g-line); }
 @media (max-width: 860px) { .bubble .bq { min-height: 0; } .bubbles { gap: 22px; } }
+/* agent cycle: no outer card, inner cards share the step-card surface */
+.dd-card:has(.cycle) { padding: 0; background: none; border: 0; box-shadow: none; border-radius: 0; }
+.cy, .cy-kb, .guar div { background: var(--surface); border: var(--surface-line); box-shadow: var(--surface-shadow); border-radius: 24px; }
+.cy { padding: 20px; }
+.cy-kb, .guar div { padding: 18px 20px; }
+.cy.ok { box-shadow: inset 0 0 0 1px var(--green), var(--surface-shadow); }
 </style>
 
 <main class="wrap">
