@@ -1245,6 +1245,7 @@ a { color: var(--fg); }
 .cycle > .cy:nth-child(5)::after { content: "↳"; left: -22px; top: -26px; transform: none; font-size: 18px; }
 .cy-loop { grid-column: 1 / 4; }
 @media (max-width: 860px) { .cycle > .cy:nth-child(n)::after { content: none; } }
+.ps .n { margin-top: 0 !important; flex: none; }
 </style>
 
 <main class="wrap">
@@ -1328,7 +1329,7 @@ a { color: var(--fg); }
     <header><span class="eyebrow">ИИ-агенты</span><h2>Код <b>передан команде и работает</b> без меня</h2><p class="sub">Расчёты дашборда — в CX-саджестах, скрипты разбора — в ежемесячном процессе, дашборд — в контуре банка</p></header>
     <figure class="tree-card dd-card">
       <figcaption class="sw-cap">Цикл одной правки</figcaption>
-      <p class="cy-kb"><b>Правила задаю я</b>Структура проекта, правила и пайплайн записаны в 26 документах и 62 решениях. Я ставлю задачу свободным текстом — агенты раскладывают её по циклу и сами фиксируют решение в журнале и базе знаний</p>
+      <p class="cy-kb"><b>Агенты работают по моим правилам</b>Архитектура кода, правила и пайплайн описаны в 26 документах и 62 решениях. Агенты сверяются с ними перед каждой правкой, поэтому новый код не ломает уже работающий. Задачу я ставлю свободным текстом — агенты раскладывают её по циклу и сами записывают решение в журнал и базу знаний</p>
       <ol class="cycle"><li class="cy me"><span class="cy-role">Я</span><b>Встреча</b><span class="cy-d">записываю каждую просьбу: кто, когда, что · 565 записей</span></li><li class="cy ag"><span class="cy-role">Агент</span><b>Оценка</b><span class="cy-d">предлагает вклад × трудоёмкость, я подтверждаю · 252 задачи</span></li><li class="cy me"><span class="cy-role">Я</span><b>ТЗ</b><span class="cy-d">пишу постановку и критерии готовности</span></li><li class="cy me"><span class="cy-role">Я</span><b>Макет</b><span class="cy-d">собираю экран в Figma на токенах</span></li><li class="cy ag"><span class="cy-role">Агент-разработчик</span><b>Код</b><span class="cy-d">пишет по ТЗ, макету, навыкам дизайна и текстов</span></li><li class="cy t"><span class="cy-role">Автотесты</span><b>1635 тестов</b><span class="cy-d">и намеренные поломки: тест, который не падает, переписывается</span></li><li class="cy ag"><span class="cy-role">Агент-ревьюер</span><b>Ревью</b><span class="cy-d">второй агент, без самопроверки · не прошло → обратно в код</span></li><li class="cy ok"><span class="cy-role">Я</span><b>Релиз</b><span class="cy-d">демо в двух темах, запись «было → стало»</span></li><li class="cy-loop" aria-hidden="true"><span>не прошло ревью — обратно в код</span></li></ol>
       <div class="guar">
         <div><b>Правки не ломают старое</b><span>все цифры считает одно ядро, тест архитектуры роняет сборку при нарушении слоёв</span></div>
