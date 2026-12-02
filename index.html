@@ -1246,6 +1246,14 @@ a { color: var(--fg); }
 .cy-loop { grid-column: 1 / 4; }
 @media (max-width: 860px) { .cycle > .cy:nth-child(n)::after { content: none; } }
 .ps .n { margin-top: 0 !important; flex: none; }
+/* vote buttons: one smooth press, no competing transforms */
+#sg .vote { transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1) !important; will-change: transform; }
+#sg .vote svg, #sg .vote:active svg, #sg .vote.no:active svg, #sg .vote.yes:active svg { transform: none !important; transition: opacity 160ms ease !important; }
+#sg .vote:active svg { opacity: .7; }
+#sg .vote.yes:active { filter: none; }
+@media (hover: hover) and (pointer: fine) { #sg .vote:hover { transform: scale(1.05); } }
+#sg .vote:active, #sg .vote:hover:active { transform: scale(.95); }
+@media (prefers-reduced-motion: reduce) { #sg .vote { transition: none !important; } }
 </style>
 
 <main class="wrap">
@@ -1380,7 +1388,7 @@ a { color: var(--fg); }
       <div class="ps mine" role="listitem"><span class="n">3</span><b>Дедупликация</b><span>собрала алгоритм, передала в августе</span></div>
       <div class="ps" role="listitem"><span class="n">4</span><b>Верификация</b><span>команда</span></div>
       <div class="ps" role="listitem"><span class="n">5</span><b>Обновление справочника</b><span>команда</span></div>
-      <div class="ps mine" role="listitem"><span class="n">6</span><b>Join и финальный файл</b><span>этап веду сама</span></div>
+      <div class="ps" role="listitem"><span class="n">6</span><b>Join и финальный файл</b><span>команда</span></div>
     </div>
   </section>
 
