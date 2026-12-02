@@ -1254,6 +1254,19 @@ a { color: var(--fg); }
 @media (hover: hover) and (pointer: fine) { #sg .vote:hover { transform: scale(1.05); } }
 #sg .vote:active, #sg .vote:hover:active { transform: scale(.95); }
 @media (prefers-reduced-motion: reduce) { #sg .vote { transition: none !important; } }
+/* CX-Suggest card in the page system: page fonts, neutral accent, one padding */
+#sg { --accent: var(--fg); --accent-soft: var(--text-2); --font: "Manrope", system-ui, sans-serif; --font-head: var(--font-num); }
+#sg .sgc { padding: 24px !important; border-radius: 24px; font-family: var(--font); font-weight: 300; }
+#sg .sgc .ttl { font-family: var(--font-display); font-weight: 600; font-size: 18px !important; letter-spacing: -.02em !important; line-height: 1.25; }
+#sg .sgc .kpi .v { font-family: var(--font-num); font-weight: 300; font-size: 30px; letter-spacing: -.04em; }
+#sg .sgc .kpi .c, #sg .sgc .where, #sg .sgc .crow .tag, #sg .sgc .foot .from { font-weight: 400; color: var(--text-2); }
+#sg .sgc .hyp.hl { font-family: var(--font-display); font-weight: 600; font-size: 14px; letter-spacing: -.01em; }
+#sg .sgc .sug { background: var(--g-fill); box-shadow: inset 0 0 0 1px var(--g-line); border-radius: 14px; font-weight: 400; }
+#sg .sgc .cmt-btn .cnt { background: var(--fg); color: var(--bg); }
+#sg .sgc .cmt-btn { color: var(--fg); }
+#sg .sgc .trend .tl { font-weight: 600; letter-spacing: .12em; font-size: 11px; color: var(--muted); }
+#sg { --accent: var(--fg) !important; --accent-soft: var(--text-2) !important; }
+#sg .sgc .cmt-btn { background: var(--g-fill) !important; color: var(--fg) !important; box-shadow: inset 0 0 0 1px var(--g-line) !important; }
 </style>
 
 <main class="wrap">
