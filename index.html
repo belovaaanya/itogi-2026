@@ -1235,6 +1235,16 @@ a { color: var(--fg); }
 .ps, .ps.mine { min-height: 130px; gap: 10px; }
 .ps b { font-size: 15px; }
 @media (max-width: 560px) { .pipe { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* cycle: both rows read left to right */
+.cycle > .cy:nth-child(5) { grid-column: 1; grid-row: 2; }
+.cycle > .cy:nth-child(6) { grid-column: 2; grid-row: 2; }
+.cycle > .cy:nth-child(7) { grid-column: 3; grid-row: 2; }
+.cycle > .cy:nth-child(8) { grid-column: 4; grid-row: 2; }
+.cycle > .cy:nth-child(4)::after { content: none; }
+.cycle > .cy:nth-child(6)::after, .cycle > .cy:nth-child(7)::after, .cycle > .cy:nth-child(8)::after { content: "→"; left: -22px; right: auto; top: 50%; transform: translateY(-50%); }
+.cycle > .cy:nth-child(5)::after { content: "↳"; left: -22px; top: -26px; transform: none; font-size: 18px; }
+.cy-loop { grid-column: 1 / 4; }
+@media (max-width: 860px) { .cycle > .cy:nth-child(n)::after { content: none; } }
 </style>
 
 <main class="wrap">
