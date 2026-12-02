@@ -1267,6 +1267,9 @@ a { color: var(--fg); }
 #sg .sgc .trend .tl { font-weight: 600; letter-spacing: .12em; font-size: 11px; color: var(--muted); }
 #sg { --accent: var(--fg) !important; --accent-soft: var(--text-2) !important; }
 #sg .sgc .cmt-btn { background: var(--g-fill) !important; color: var(--fg) !important; box-shadow: inset 0 0 0 1px var(--g-line) !important; }
+.run-sub { display: flex; flex-direction: column; gap: 6px; margin-top: 24px; padding-top: 28px; border-top: 1px solid var(--line); }
+.run-sub h3 { font-family: var(--font-display); font-weight: 600; font-size: 20px; letter-spacing: -.02em; }
+.run-sub p { font-size: 15px; color: var(--text-2); max-width: 64ch; }
 </style>
 
 <main class="wrap">
@@ -1388,6 +1391,19 @@ a { color: var(--fg); }
   </section>
 
   <section class="section">
+    <header><span class="eyebrow">Пайплайн</span><h2>Разбор отзывов: <b>передала</b> команде рабочий процесс</h2><p class="sub">LLM-классификация, нормализация и дедупликация на эмбеддингах. Передала в августе 2026</p></header>
+    <div class="pipe" role="list">
+      <div class="ps" role="listitem"><span class="n">0</span><b>Выгрузка и подготовка</b><span>команда</span></div>
+      <div class="ps mine" role="listitem"><span class="n">1</span><b>Классификация LLM</b><span>улучшала промпты и скрипты, передала в августе</span></div>
+      <div class="ps mine" role="listitem"><span class="n">2</span><b>Нормализация тегов</b><span>скрипт, этап веду сама</span></div>
+      <div class="ps mine" role="listitem"><span class="n">3</span><b>Дедупликация</b><span>собрала алгоритм, передала в августе</span></div>
+      <div class="ps" role="listitem"><span class="n">4</span><b>Верификация</b><span>команда</span></div>
+      <div class="ps" role="listitem"><span class="n">5</span><b>Обновление справочника</b><span>команда</span></div>
+      <div class="ps" role="listitem"><span class="n">6</span><b>Join и финальный файл</b><span>команда</span></div>
+    </div>
+  </section>
+
+  <section class="section">
     <header><span class="eyebrow">Роадмап отдела</span><h2>Работа на стыке аналитики и дизайна <b>усиливает отдел</b></h2></header>
     <div class="dirs">
       <div class="track"><span class="pill">RUN</span></div>
@@ -1418,23 +1434,7 @@ a { color: var(--fg); }
         <div class="d-fx"><p>Прототип CX-Suggest → саджест в почте</p></div>
       </article>
     </div>
-  </section>
-
-  <section class="section">
-    <header><span class="eyebrow">Пайплайн</span><h2>Разбор отзывов: <b>передала</b> команде рабочий процесс</h2><p class="sub">LLM-классификация, нормализация и дедупликация на эмбеддингах. Передала в августе 2026</p></header>
-    <div class="pipe" role="list">
-      <div class="ps" role="listitem"><span class="n">0</span><b>Выгрузка и подготовка</b><span>команда</span></div>
-      <div class="ps mine" role="listitem"><span class="n">1</span><b>Классификация LLM</b><span>улучшала промпты и скрипты, передала в августе</span></div>
-      <div class="ps mine" role="listitem"><span class="n">2</span><b>Нормализация тегов</b><span>скрипт, этап веду сама</span></div>
-      <div class="ps mine" role="listitem"><span class="n">3</span><b>Дедупликация</b><span>собрала алгоритм, передала в августе</span></div>
-      <div class="ps" role="listitem"><span class="n">4</span><b>Верификация</b><span>команда</span></div>
-      <div class="ps" role="listitem"><span class="n">5</span><b>Обновление справочника</b><span>команда</span></div>
-      <div class="ps" role="listitem"><span class="n">6</span><b>Join и финальный файл</b><span>команда</span></div>
-    </div>
-  </section>
-
-  <section class="section">
-    <header><span class="eyebrow">С 2022 года</span><h2>Мой вклад в RUN: <b>данные, расчёты и слайды</b></h2><p class="sub">Работа командная: рабочие группы вели коллеги, материалы для Правления готовили вместе. На мне — данные, расчёты и слайды</p></header>
+<div class="run-sub"><h3>Регулярная отчётность: данные, расчёты и слайды</h3><p>Работа командная: рабочие группы вели коллеги, материалы для Правления готовили вместе. На мне — данные, расчёты и слайды</p></div>
     <div class="fmts"><div class="card step fmt"><span class="pc-k">ежемесячно</span><h3>Отчёт VOC НИБ и АБМ</h3><p>динамика к плану, сегменты, проблемы из прямой речи и позитив</p></div><div class="card step fmt"><span class="pc-k">еженедельно</span><h3>Экспресс-отчёты продактам</h3><p>рассылка по функциональным областям, февраль — август</p></div><div class="card step fmt"><span class="pc-k">ежемесячно</span><h3>Синки менеджмента</h3><p>саммари по каналам, статусы, динамика на кастомных слайдах</p></div><div class="card step fmt"><span class="pc-k">по графику</span><h3>Рабочие группы</h3><p>РГ АБМ, НИБ и персонализации ведут коллеги, я готовлю данные: раскатки, инциденты, топ проблем</p></div><div class="card step fmt"><span class="pc-k">ежеквартально</span><h3>Материалы для УК</h3><p>VOC 2.0, роли, антидрайверы и план мероприятий на 2027</p></div><div class="card step fmt"><span class="pc-k">ежегодно</span><h3>Правление</h3><p>VOC 2.0, VOC ролей и порядок драйверов, готовили командой</p></div></div>
     <div class="grid2">
       <article class="card deed"><h3>Скрипт раскаток отделяет эффект релиза от соседних</h3><p>VOC по неделям для каждой раскатки и их пересечений. Перешёл в команду</p></article>
