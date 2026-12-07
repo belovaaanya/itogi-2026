@@ -1270,6 +1270,30 @@ a { color: var(--fg); }
 .run-sub { display: flex; flex-direction: column; gap: 6px; margin-top: 24px; padding-top: 28px; border-top: 1px solid var(--line); }
 .run-sub h3 { font-family: var(--font-display); font-weight: 600; font-size: 20px; letter-spacing: -.02em; }
 .run-sub p { font-size: 15px; color: var(--text-2); max-width: 64ch; }
+/* Пример спуска вглубь и «сейчас → цель» */
+.drill { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.drill li { gap: 6px; padding: 18px 20px; border-radius: 24px; box-shadow: var(--surface-shadow); }
+.drill b { font-family: var(--font-display); font-weight: 600; font-size: 15px; letter-spacing: -.01em; }
+.drill .ex { margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--fg); line-height: 1.4; }
+.drill .bad { color: var(--red); font-family: var(--font-num); }
+.drill-note { margin: 0; font-size: 15px; color: var(--text-2); max-width: 70ch; }
+.drill-note b { color: var(--fg); font-weight: 600; }
+.ng { display: grid; grid-template-columns: 150px repeat(2, minmax(0, 1fr)); border-radius: 24px; background: var(--surface); border: var(--surface-line); box-shadow: var(--surface-shadow); overflow: hidden; }
+.ng > * { padding: 16px 20px; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.4; }
+.ng > .ng-h { border-top: 0; padding-bottom: 12px; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.ng > .ng-k { font-weight: 600; }
+.ng > .ng-now { color: var(--text-2); }
+.after-guar { margin-top: -8px; }
+@media (max-width: 860px) { .drill { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .drill { grid-template-columns: 1fr; }
+  .ng { grid-template-columns: 1fr; }
+  .ng > .ng-h { display: none; }
+  .ng > .ng-k { padding-bottom: 4px; }
+  .ng > [data-l] { border-top: 0; padding-top: 4px; }
+  .ng > [data-l]::before { content: attr(data-l) " · "; color: var(--muted); }
+  .ng > .ng-k:first-of-type { border-top: 0; }
+}
 </style>
 
 <main class="wrap">
@@ -1277,15 +1301,15 @@ a { color: var(--fg); }
   <header class="hero">
     <div class="who">
       <img class="avatar" src="anna.jpg" alt="Анна Белова" width="64" height="64">
-      <div class="who-t"><span class="name">Анна Белова</span><span class="role">Продуктовый дизайнер на стыке аналитики и ИИ · Альфа-Банк</span></div>
+      <div class="who-t"><span class="name">Анна Белова</span><span class="role">Продукты на стыке исследования, аналитики и&nbsp;дизайна, с&nbsp;ИИ-агентами · Альфа-Банк</span></div>
     </div>
     <h1 class="thesis">Дашборд VOC для B2B-продактов <b>с&nbsp;нуля в&nbsp;одиночку</b> — от&nbsp;интервью до&nbsp;релиза с&nbsp;ИИ-агентами</h1>
     <p class="lead">Продакт узнаёт, почему изменился VOC, <strong>в&nbsp;день вопроса</strong>, а&nbsp;не через недельный апдейт</p>
     <div class="stats">
+      <div class="stat hot"><span>продактов в&nbsp;исследовании, плюс 5 интервью</span><b>19</b></div>
       <div class="stat"><span>от реальных данных до&nbsp;релиза</span><b>7<small>нед</small></b></div>
       <div class="stat hot"><span>вместо недели ожидания ответа о&nbsp;VOC</span><b>1<small>день</small></b></div>
       <div class="stat"><span>автотестов на&nbsp;каждое слияние</span><b>1635</b></div>
-      <div class="stat hot"><span>продактов в&nbsp;исследовании, плюс 5 интервью</span><b>19</b></div>
     </div>
   </header>
 
@@ -1323,10 +1347,23 @@ a { color: var(--fg); }
   </section>
 
   <section class="section">
-    <header><span class="eyebrow">Исследование</span><h2>Каждый блок закрывает <b>боль</b> из&nbsp;интервью</h2><p class="sub">Q2: опрос 19 продактов и 5 интервью</p></header>
+    <header><span class="eyebrow">Исследование</span><h2>Каждый блок закрывает <b>боль</b> из&nbsp;интервью</h2><p class="sub">Q2: опрос 19 продактов и 5 интервью · июль: аудит конкурентов АБМ</p></header>
     
     <div class="pain-cards"><div class="pain-card"><span class="pc-k">Боль 1</span><span class="pc-was">Нет единого окна: данные в разных инструментах</span><span class="pc-arrow" aria-hidden="true">↓</span><b class="pc-now">Метрики, динамика, причины и отзывы на одном экране</b></div><div class="pain-card"><span class="pc-k">Боль 2</span><span class="pc-was">Медленная загрузка и сложные фильтры</span><span class="pc-arrow" aria-hidden="true">↓</span><b class="pc-now">Фильтры по ролям, сегментам и сценариям, срез в ссылке</b></div><div class="pain-card"><span class="pc-k">Боль 3</span><span class="pc-was">Чужие оценки засоряют выдачу</span><span class="pc-arrow" aria-hidden="true">↓</span><b class="pc-now">Клик по дню сужает события, причины и отзывы</b></div><div class="pain-card"><span class="pc-k">Боль 4</span><span class="pc-was">Апдейт раз в неделю, остальное — в бэклог аналитики</span><span class="pc-arrow" aria-hidden="true">↓</span><b class="pc-now">Главный вывод и антидрайверы считаются сразу</b></div></div>
     <figure class="bubble b2 praise-b"><div class="bq"><span class="qm" aria-hidden="true">“</span><blockquote>Одна из лучших презентаций <em>за время моей работы</em></blockquote><figcaption class="praise-who"><img src="parshikov.png" alt="Сергей Паршиков" width="28" height="28"><span>Сергей Паршиков, руководитель департамента, о дискавери Q1</span></figcaption></div></figure>
+  </section>
+
+  <section class="section">
+    <header><span class="eyebrow">Пример</span><h2>От просадки до&nbsp;<b>версии приложения</b> в&nbsp;одном окне</h2><p class="sub">Продакт спускается от карточки канала к&nbsp;цитатам клиентов и&nbsp;раскатке, не&nbsp;открывая других отчётов</p></header>
+    <ol class="tree-steps drill">
+      <li><b>Просадка</b><span>карточка канала горит</span><span class="ex">VOC АБМ <span class="bad">4,62</span> при плане 4,76</span></li>
+      <li><b>Критическое снижение</b><span>ниже коридора, а&nbsp;не&nbsp;случайный шум</span><span class="ex">вторая неделя подряд, ложная тревога меньше 5&nbsp;%</span></li>
+      <li><b>Триггер</b><span>антидрайвер, который тянет вниз</span><span class="ex">«Вход в&nbsp;приложение»: доля оценок выросла с&nbsp;6 до&nbsp;14&nbsp;%</span></li>
+      <li><b>Категория проблемы</b><span>что именно сломалось внутри триггера</span><span class="ex">«Не&nbsp;приходит код подтверждения» — 41&nbsp;% отзывов триггера</span></li>
+      <li><b>Цитаты клиентов</b><span>прямая речь по&nbsp;категории</span><span class="ex"><em>«Третий раз запрашиваю код, а&nbsp;его всё нет»</em></span></li>
+      <li><b>Версия приложения</b><span>раскатка в&nbsp;календаре событий</span><span class="ex">жалобы начались с&nbsp;Android 12.4, раскатка 18&nbsp;мая</span></li>
+    </ol>
+    <p class="drill-note"><b>Триггер один, а&nbsp;проблема другая?</b> Это видно на&nbsp;4-м шаге: внутри «Входа» растёт не&nbsp;пароль, а&nbsp;код из&nbsp;SMS · пример на&nbsp;синтетических данных</p>
   </section>
 
   <section class="section">
@@ -1356,10 +1393,25 @@ a { color: var(--fg); }
       <p class="cy-kb"><b>Агенты работают по моим правилам</b>Архитектура кода, правила и пайплайн описаны в 26 документах и 62 решениях. Агенты сверяются с ними перед каждой правкой, поэтому новый код не ломает уже работающий. Задачу я ставлю свободным текстом — агенты раскладывают её по циклу и сами записывают решение в журнал и базу знаний</p>
       <ol class="cycle"><li class="cy me"><span class="cy-role">Я</span><b>Встреча</b><span class="cy-d">записываю каждую просьбу: кто, когда, что · 565 записей</span></li><li class="cy ag"><span class="cy-role">Агент</span><b>Оценка</b><span class="cy-d">предлагает вклад × трудоёмкость, я подтверждаю · 252 задачи</span></li><li class="cy me"><span class="cy-role">Я</span><b>ТЗ</b><span class="cy-d">пишу постановку и критерии готовности</span></li><li class="cy me"><span class="cy-role">Я</span><b>Макет</b><span class="cy-d">собираю экран в Figma на токенах</span></li><li class="cy ag"><span class="cy-role">Агент-разработчик</span><b>Код</b><span class="cy-d">пишет по ТЗ, макету, навыкам дизайна и текстов</span></li><li class="cy t"><span class="cy-role">Автотесты</span><b>1635 тестов</b><span class="cy-d">и намеренные поломки: тест, который не падает, переписывается</span></li><li class="cy ag"><span class="cy-role">Агент-ревьюер</span><b>Ревью</b><span class="cy-d">второй агент, без самопроверки · не прошло → обратно в код</span></li><li class="cy ok"><span class="cy-role">Я</span><b>Релиз</b><span class="cy-d">демо в двух темах, запись «было → стало»</span></li><li class="cy-loop" aria-hidden="true"><span>не прошло ревью — обратно в код</span></li></ol>
       <div class="guar">
-        <div><b>Правки не ломают старое</b><span>все цифры считает одно ядро, тест архитектуры роняет сборку при нарушении слоёв</span></div>
+        <div><b>Правки не ломают старое</b><span>все цифры считает одно ядро, тест порядка 8&nbsp;слоёв кода роняет сборку при нарушении</span></div>
         <div><b>Каждая правка — из просьбы</b><span>в журнале видно, кто и на какой встрече её дал и что она отменяет</span></div>
         <div><b>Непроверенное скрыто</b><span>режим разработчика: продакты видят только то, что сверено на реальных данных</span></div>
       </div></figure>
+    <div class="guar after-guar">
+      <div><b>Моя роль</b><span>исследование, методика расчётов, ТЗ и&nbsp;приёмка каждой правки</span></div>
+      <div><b>Стек</b><span>расчёты и&nbsp;сборка данных на&nbsp;Python, интерфейс на&nbsp;JavaScript без фреймворка, графики своим SVG, десктоп на&nbsp;pywebview</span></div>
+      <div><b>Данные</b><span>агенты работают на&nbsp;синтетике, реальные выгрузки в&nbsp;Claude не&nbsp;уходят, каждое слияние проверяет, что их&nbsp;нет в&nbsp;репозитории</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <header><span class="eyebrow">Дальше</span><h2>Сейчас → <b>цель</b></h2><p class="sub">Код, документы и&nbsp;журнал переданы команде, дальше внедрение на&nbsp;её стороне</p></header>
+    <div class="ng" role="table" aria-label="Сейчас и цель">
+      <span class="ng-h" role="columnheader">&nbsp;</span><span class="ng-h" role="columnheader">Сейчас</span><span class="ng-h" role="columnheader">Цель</span>
+      <b class="ng-k" role="rowheader">Доступ</b><span class="ng-now" data-l="Сейчас">десктопное приложение в&nbsp;контуре банка</span><span data-l="Цель">сервер в&nbsp;контуре, вход по&nbsp;ссылке</span>
+      <b class="ng-k" role="rowheader">Данные</b><span class="ng-now" data-l="Сейчас">импорт таблицы одной кнопкой</span><span data-l="Цель">автообновление и&nbsp;подключение продуктовой аналитики</span>
+      <b class="ng-k" role="rowheader">Главный вывод</b><span class="ng-now" data-l="Сейчас">чистая математика: ложная тревога меньше 5&nbsp;%</span><span data-l="Цель">выборка уходит во&nbsp;внутреннюю LLM банка, вывод собирается по&nbsp;всем разрезам</span>
+    </div>
   </section>
 
   <section class="section">
@@ -1447,7 +1499,7 @@ a { color: var(--fg); }
 
   <section class="outro">
     <h2>Сокращаю путь от отзыва клиента до продуктового решения</h2>
-    <p>6 лет в UX, 4 года в финтехе. Прикладная математика СПбГУ и магистратура ИТМО по человеко-компьютерным системам</p>
+    <p>Матмех СПбГУ, прикладная математика и&nbsp;информатика · магистратура ИТМО по&nbsp;человеко-компьютерному взаимодействию · раньше UX-исследователь, 6&nbsp;лет в&nbsp;UX, 4&nbsp;года в&nbsp;финтехе</p>
     <div class="links">
       <a href="https://belovaaanya.github.io/" target="_blank" rel="noopener">Портфолио ↗</a>
       <a href="https://drive.google.com/file/d/1Leu2IMuaoQ2Q-Z0E0Wx5vSA7uhreS-Vx/view?usp=sharing" target="_blank" rel="noopener">Резюме ↗</a>
