@@ -1337,6 +1337,12 @@ a { color: var(--fg); }
 }
 @media (max-width: 560px) { .cycle { grid-template-columns: minmax(0, 1fr); row-gap: 12px; } .cy { min-height: 0; } }
 .wk-d small { font-size: 11px; }
+/* CX-Suggest deck: the chart block grows with a wrapped legend; labels in sentence case */
+#sg .sgc .trend { height: auto; min-height: 130px; flex: none; }
+#sg .sgc .leg { flex-wrap: wrap; column-gap: 12px; row-gap: 4px; }
+#sg .sgc .leg > span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+#sg .sgc .leg > span i { margin-left: 0; }
+#sg .sgc .trend .tl, .tl-lbl { text-transform: none; letter-spacing: 0; font-weight: 400; }
 </style>
 
 <main class="wrap">
@@ -1570,7 +1576,7 @@ const typoTree = root => { const w = document.createTreeWalker(root, NodeFilter.
        July–October 2026, 10 871 answers; the number = answers with this problem; every round («Ещё раз») deals the next five */
     const pool = [
       ['АБМ Android · платежи и счета', '128 жалоб: нет ставки НДС 22% в платёжке', 'Ставку 22% добавили в версии 15.15, но из-за дефекта её нет в списке ставок на Android 15.15 и ниже', 'VOC · КЦ · комментарии · релизы', 'high'],
-      ['АБМ Android · кешбэк', '64 оценки: критичное снижение после выбора категорий', 'Все 24 отзыва недели — с Android, 18 из них с версии 16.7.4; не устраивают предложенные категории', 'VOC · триггер · комментарии', 'high'],
+      ['АБМ Android · кешбэк', '64 оценки: критичное снижение после выбора категорий', 'Все 24 отзыва недели пришли с Android, 18 из них с версии 16.7.4: не устраивают предложенные категории', 'VOC · триггер · комментарии', 'high'],
       ['Тарифы · подписки и пакеты', '361 жалоба: платные услуги без согласия', 'Подписки и смена пакета без уведомления, при открытии счёта не предупредили; средняя оценка 1,66', 'VOC · комментарии · экспертиза', 'must'],
       ['АБМ iOS · подпись платежа', '45 оценок: критичное снижение при подписи платежа', 'Неделя 25.08: 17 отзывов, средняя 1,76, почти все с iOS; в полях платежа «00», клавиатура не сворачивается', 'VOC · триггер · комментарии', 'high'],
       ['НИБ и АБМ · реклама', '391 жалоба: реклама мешает работать', 'Окна при входе и баннеры на главной; при смене организации баннер закрывает весь экран', 'VOC · комментарии · экспертиза', 'must'],
@@ -1578,7 +1584,7 @@ const typoTree = root => { const w = document.createTreeWalker(root, NodeFilter.
       ['Лояльность · кешбэк', '371 жалоба: категории кешбэка не подходят бизнесу', 'Нет топлива, супермаркетов, продуктов, такси; просят базовый процент на все покупки', 'VOC · комментарии · экспертиза', 'must'],
       ['АБМ · групповая подпись', '16 оценок: критичное снижение при групповой подписи', 'Неделя 02.10: история платежей пропала с главной после смены интерфейса, мешает реклама; Android и веб 16.6.1', 'VOC · триггер · комментарии', 'high'],
       ['НИБ · выписка', '209 жалоб: выписка не скачивается', 'Формируется по 10–15 минут, скачивается не с первой попытки или с ошибкой', 'VOC · комментарии · экспертиза', 'must'],
-      ['НИБ · вход через браузер', '111 жалоб: не входят без сертификатов Минцифры', 'В Chrome, Safari и Firefox — «соединение не защищено»; после августовского всплеска жалобы идут ровно, но не исчезают', 'VOC · комментарии · экспертиза', 'must'],
+      ['НИБ · вход через браузер', '111 жалоб: не входят без сертификатов Минцифры', 'Chrome, Safari и Firefox пишут «соединение не защищено»; после августовского всплеска жалобы идут ровно, но не исчезают', 'VOC · комментарии · экспертиза', 'must'],
       ['Платежи · исполнение', '114 жалоб: исходящие платежи идут долго', 'Платёж часами висит «в обработке», в отдельных случаях до двух дней', 'VOC · комментарии · экспертиза', 'must'],
       ['Подписание · коды', '59 жалоб: код подтверждения не приходит', 'СМС и push-коды приходят не с первого запроса или не приходят совсем', 'VOC · комментарии · экспертиза', 'must'],
       ['АБМ iOS · установка', '63 жалобы: приложения нет в App Store', 'На iPhone нельзя скачать или обновить АБМ, клиенты уходят в веб-версию', 'VOC · комментарии · экспертиза', 'must']
@@ -1652,7 +1658,7 @@ const typoTree = root => { const w = document.createTreeWalker(root, NodeFilter.
         + `<path class="ln" d="${line}"/>` + low
         + pts.map((q, i) => `<circle cx="${f(q[0])}" cy="${f(q[1])}" r="${i === mn ? 3.5 : 2}" class="${i === mn ? 'pk' : v[i] < PLAN[0] ? 'lo' : ''}"/>`).join('')
         + vlab(mn, 'pk') + (n - 1 !== mn ? vlab(n - 1, '') : '') + `</svg>`
-        + `<span class="leg"><i class="l"></i>VOC<i class="p"></i>план 4,67–4,72<i class="b"></i>жалобы<i class="pkb"></i>неделя алерта</span>`; };
+        + `<span class="leg"><span><i class="l"></i>VOC</span><span><i class="p"></i>план 4,67–4,72</span><span><i class="b"></i>жалобы</span><span><i class="pkb"></i>неделя алерта</span></span>`; };
     /* weekly bars: grey before the alert week, violet from it; peak and last week labelled, period in the header above */
     /* bar grid of the weekly charts: gaps narrower than bars, so six weeks read as one compact group, not scattered columns */
     const BW = 24, BG = 40; /* 8 weeks fill the card width exactly (8×24 + 7×40 = 472 of 476 px) */
@@ -1666,7 +1672,7 @@ const typoTree = root => { const w = document.createTreeWalker(root, NodeFilter.
         + w.map((v, i) => `<rect x="${x(i).toFixed(1)}" y="${(BOT - hgt(v)).toFixed(1)}" width="${bw.toFixed(1)}" height="${hgt(v).toFixed(1)}" rx="${Math.min(3, bw / 2).toFixed(1)}" fill="url(#${id}${i === pk ? 'p' : i >= from ? 'a' : 'o'})"/>`).join('')
         + lbl(pk) + (last !== pk ? lbl(last) : '')
         + mondays(t, n).map((d, i) => `<text x="${(x(i) + bw / 2).toFixed(1)}" y="${H - 2}" text-anchor="middle" class="wk">${d}</text>`).join('') + `</svg>`
-        + (t.hl != null ? `<span class="leg"><i class="pkb" style="margin-left:0"></i>неделя алерта</span>` : ''); };
+        + (t.hl != null ? `<span class="leg"><span><i class="pkb"></i>неделя алерта</span></span>` : ''); };
     /* Monday of every bar's week (dd.mm), counted from the first date of the trend's period */
     const mondays = (t, n) => { const m = (t.span || '').match(/(\d\d)\.(\d\d)/), y = ((t.span || '').match(/(20\d\d)/) || [0, 2026])[1];
       if (!m) return []; const d0 = new Date(+y, +m[2] - 1, +m[1]);
@@ -1812,8 +1818,11 @@ const typoTree = root => { const w = document.createTreeWalker(root, NodeFilter.
     const build = () => {
       deal(); deck.innerHTML = ''; liked = 0; idx = 0; score.textContent = 'в бэклог: 0';
       data.forEach((d, i) => deck.appendChild(card(d, i)));
-      layout(); bindTop();
+      layout(); bindTop(); fitDeck();
     };
+    /* the deck is as tall as its tallest card, so long text on a narrow screen never spills */
+    const fitDeck = () => { deck.style.height = ''; const need = Math.max(0, ...[...deck.querySelectorAll('.sgc')].map(c => c.scrollHeight)); if (need > deck.clientHeight) deck.style.height = need + 'px'; };
+    addEventListener('resize', fitDeck); document.fonts && document.fonts.ready.then(fitDeck);
     const top = () => deck.querySelector('.sgc:not([data-gone])');
     const finish = () => {
       const end = document.createElement('div'); end.className = 'deck-end';
