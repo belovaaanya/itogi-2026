@@ -1327,6 +1327,16 @@ a { color: var(--fg); }
 .bridge .br-chips i { font-style: normal; padding: 4px 10px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); }
 .bridge .br-arrow { color: var(--muted); font-size: 18px; }
 @media (max-width: 760px) { .bridge { flex-direction: column; align-items: flex-start; } .bridge .br-arrow { rotate: 90deg; } }
+/* edit cycle on narrow screens: plain order 01→08, the review loop as a line under the cards */
+@media (max-width: 860px) {
+  .cycle > .cy:nth-child(n) { grid-column: auto; grid-row: auto; }
+  .cycle > .cy:nth-child(n)::after { content: none; }
+  .cy-loop { display: block; grid-column: 1 / -1; grid-row: auto; margin: 0; height: auto; border: 0; opacity: 1; }
+  .cy-loop span { position: static; display: block; transform: none; padding: 0; background: none; white-space: normal; }
+  .cy-loop span::before { content: "↺ "; }
+}
+@media (max-width: 560px) { .cycle { grid-template-columns: minmax(0, 1fr); row-gap: 12px; } .cy { min-height: 0; } }
+.wk-d small { font-size: 11px; }
 </style>
 
 <main class="wrap">
