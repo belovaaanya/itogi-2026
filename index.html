@@ -1294,6 +1294,39 @@ a { color: var(--fg); }
   .ng > [data-l]::before { content: attr(data-l) " · "; color: var(--muted); }
   .ng > .ng-k:first-of-type { border-top: 0; }
 }
+/* metric-card states — one block, identical in voc-dashboard/case.css and the «Итоги 2026» page; each page sets the --st-* tokens */
+.states { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.state { margin: 0; display: flex; flex-direction: column; gap: 14px; }
+.state figcaption { color: var(--st-text-2); font-size: 14px; line-height: 1.4; }
+.state figcaption b { display: block; margin-bottom: 4px; color: var(--st-fg); font-weight: 600; }
+.mcard { --tone: transparent; --glow-at: 0%; position: relative; display: flex; flex-direction: column; gap: 6px; padding: 18px 20px 20px; border-radius: 24px; overflow: hidden; color: var(--st-fg);
+  background: radial-gradient(ellipse 60% 70% at 100% 0, color-mix(in srgb, var(--tone) var(--glow-at), transparent), transparent), var(--st-surface); box-shadow: var(--st-edge); }
+.mcard--in { background: linear-gradient(160deg, var(--st-glass), transparent 70%), var(--st-surface); }
+.mcard--up { --tone: var(--st-good); --glow-at: 34%; }
+.mcard--down { --tone: var(--st-bad); --glow-at: 30%; }
+.mcard--crit { --tone: var(--st-bad); --glow-at: 56%; box-shadow: var(--st-edge), inset 0 0 0 1px color-mix(in srgb, var(--st-bad) 55%, transparent); }
+.mcard__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--st-text-2); font-size: 13px; }
+.mcard__value { font: 600 40px/1 var(--st-font-num); letter-spacing: -0.04em; }
+.mcard__plan { color: var(--st-text-2); font-size: 13px; }
+.mcard__plan em { font-style: normal; font-weight: 600; color: var(--st-fg); }
+.mcard--up .mcard__plan em { color: var(--st-good); }
+.mcard--down .mcard__plan em, .mcard--crit .mcard__plan em, .mcard--crit .mcard__value { color: var(--st-bad); }
+.mcard__tag, .mcard__badge { padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; line-height: 1.3; font-style: normal; white-space: nowrap; box-shadow: inset 0 0 0 1px var(--st-line); }
+.mcard__badge { background: var(--st-bad); color: #fff; box-shadow: none; }
+@media (prefers-reduced-motion: no-preference) { .mcard--crit { animation: st-crit-pulse 3.2s ease-in-out infinite; } }
+@keyframes st-crit-pulse { 50% { box-shadow: var(--st-edge), inset 0 0 0 1px color-mix(in srgb, var(--st-bad) 80%, transparent), 0 0 32px -10px var(--st-bad); } }
+@media (max-width: 860px) { .states { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .states { grid-template-columns: minmax(0, 1fr); } }
+/* end of metric-card states */
+.states { --st-surface: var(--surface); --st-edge: var(--surface-shadow), inset 0 0 0 1px var(--line); --st-line: var(--line); --st-fg: var(--fg); --st-text-2: var(--text-2); --st-bad: var(--red); --st-good: var(--green); --st-font-num: var(--font-num); --st-glass: color-mix(in srgb, #fff 8%, transparent); }
+.drill .sec { font-style: normal; font-size: 12px; color: var(--muted); }
+.drill .sec::before { content: "раздел · "; }
+.bridge { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 16px 20px; border-radius: 24px; background: var(--surface); box-shadow: var(--surface-shadow), inset 0 0 0 1px var(--line); font-size: 14px; }
+.bridge .br-from { color: var(--text-2); }
+.bridge .br-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.bridge .br-chips i { font-style: normal; padding: 4px 10px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); }
+.bridge .br-arrow { color: var(--muted); font-size: 18px; }
+@media (max-width: 760px) { .bridge { flex-direction: column; align-items: flex-start; } .bridge .br-arrow { rotate: 90deg; } }
 </style>
 
 <main class="wrap">
@@ -1354,14 +1387,19 @@ a { color: var(--fg); }
   </section>
 
   <section class="section">
+    <header><span class="eyebrow">Состояния</span><h2>Цвет и&nbsp;свечение растут <b>с&nbsp;силой просадки</b></h2><p class="sub">Цвет только у&nbsp;хорошего и&nbsp;плохого: всё, что в&nbsp;плане, остаётся нейтральным, чтобы глаз не&nbsp;цеплялся</p></header>
+    <div class="states"><figure class="state"><div class="mcard mcard--in"><div class="mcard__top"><span>VOC сегмента</span><i class="mcard__tag">В плане</i></div><b class="mcard__value">4,77</b><span class="mcard__plan">план 4,76 · <em>+0,01</em></span></div><figcaption><b>В плане</b>Нейтральное стекло: вмешиваться не&nbsp;нужно, взгляд идёт дальше</figcaption></figure><figure class="state"><div class="mcard mcard--up"><div class="mcard__top"><span>VOC сегмента</span><i class="mcard__tag">Выше плана</i></div><b class="mcard__value">4,84</b><span class="mcard__plan">план 4,76 · <em>+0,08</em></span></div><figcaption><b>Выше плана</b>Зелёный угол: видно, что сработало и&nbsp;что стоит повторить</figcaption></figure><figure class="state"><div class="mcard mcard--down"><div class="mcard__top"><span>VOC сегмента</span><i class="mcard__tag">Ниже плана</i></div><b class="mcard__value">4,71</b><span class="mcard__plan">план 4,76 · <em>−0,05</em></span></div><figcaption><b>Ниже плана</b>Мягкий красный: отклонение в&nbsp;пределах обычных колебаний, наблюдать</figcaption></figure><figure class="state"><div class="mcard mcard--crit"><div class="mcard__top"><span>VOC сегмента</span><i class="mcard__badge">Критично</i></div><b class="mcard__value">4,62</b><span class="mcard__plan">план 4,76 · <em>−0,14</em></span></div><figcaption><b>Критическое снижение</b>Плотный красный и&nbsp;бейдж: падение не&nbsp;похоже на&nbsp;шум, начинать с&nbsp;этой карточки</figcaption></figure></div>
+  </section>
+
+  <section class="section">
     <header><span class="eyebrow">Пример</span><h2>От просадки до&nbsp;<b>версии приложения</b> в&nbsp;одном окне</h2><p class="sub">Продакт спускается от карточки канала к&nbsp;цитатам клиентов и&nbsp;раскатке, не&nbsp;открывая других отчётов</p></header>
     <ol class="tree-steps drill">
-      <li><b>Просадка</b><span>карточка канала горит</span><span class="ex">VOC АБМ <span class="bad">4,62</span> при плане 4,76</span></li>
-      <li><b>Критическое снижение</b><span>ниже коридора, а&nbsp;не&nbsp;случайный шум</span><span class="ex">вторая неделя подряд, ложная тревога меньше 5&nbsp;%</span></li>
-      <li><b>Триггер</b><span>антидрайвер, который тянет вниз</span><span class="ex">«Вход в&nbsp;приложение»: доля оценок выросла с&nbsp;6 до&nbsp;14&nbsp;%</span></li>
-      <li><b>Категория проблемы</b><span>что именно сломалось внутри триггера</span><span class="ex">«Не&nbsp;приходит код подтверждения» — 41&nbsp;% отзывов триггера</span></li>
-      <li><b>Цитаты клиентов</b><span>прямая речь по&nbsp;категории</span><span class="ex"><em>«Третий раз запрашиваю код, а&nbsp;его всё нет»</em></span></li>
-      <li><b>Версия приложения</b><span>раскатка в&nbsp;календаре событий</span><span class="ex">жалобы начались с&nbsp;Android 12.4, раскатка 18&nbsp;мая</span></li>
+      <li><i class="sec">Главная, карточки метрик</i><b>Просадка</b><span>карточка канала горит</span><span class="ex">VOC АБМ <span class="bad">4,62</span> при плане 4,76</span></li>
+      <li><i class="sec">Динамика VOC</i><b>Критическое снижение</b><span>ниже коридора, а&nbsp;не&nbsp;случайный шум</span><span class="ex">вторая неделя подряд, ложная тревога меньше 5&nbsp;%</span></li>
+      <li><i class="sec">Антидрайверы</i><b>Триггер</b><span>антидрайвер, который тянет вниз</span><span class="ex">«Вход в&nbsp;приложение»: доля оценок выросла с&nbsp;6 до&nbsp;14&nbsp;%</span></li>
+      <li><i class="sec">Топ проблем</i><b>Категория проблемы</b><span>что именно сломалось внутри триггера</span><span class="ex">«Не&nbsp;приходит код подтверждения» — 41&nbsp;% отзывов триггера</span></li>
+      <li><i class="sec">Прямая речь</i><b>Цитаты клиентов</b><span>прямая речь по&nbsp;категории</span><span class="ex"><em>«Третий раз запрашиваю код, а&nbsp;его всё нет»</em></span></li>
+      <li><i class="sec">Календарь событий</i><b>Версия приложения</b><span>раскатка в&nbsp;календаре событий</span><span class="ex">жалобы начались с&nbsp;Android 12.4, раскатка 18&nbsp;мая</span></li>
     </ol>
     <p class="drill-note"><b>Триггер один, а&nbsp;проблема другая?</b> Это видно на&nbsp;4-м шаге: внутри «Входа» растёт не&nbsp;пароль, а&nbsp;код из&nbsp;SMS · пример на&nbsp;синтетических данных</p>
   </section>
@@ -1415,7 +1453,8 @@ a { color: var(--fg); }
   </section>
 
   <section class="section">
-    <header><span class="eyebrow">CX-Suggest</span><h2>Совет продакту приходит <b>до</b> просадки VOC</h2><p class="sub">Прототип для страт-сессии VOC 2027 на реальных сигналах. Сайт сессии сделали с руководителем за 2 дня</p></header>
+    <header><span class="eyebrow">CX-Suggest</span><h2>Совет продакту приходит <b>до</b> просадки VOC</h2><p class="sub">Растёт из&nbsp;расчётов дашборда. Прототип для страт-сессии VOC 2027 на реальных сигналах. Сайт сессии сделали с руководителем за 2 дня</p></header>
+    <div class="bridge"><span class="br-from">Дашборд считает</span><span class="br-chips"><i>просадку</i><i>антидрайверы</i><i>потерю VOC</i></span><span class="br-arrow" aria-hidden="true">→</span><span class="br-to"><b>CX-Suggest</b> превращает это в&nbsp;карточку-совет продакту</span></div>
     <div class="suggest">
       <div id="sg" class="sg-wrap"><div class="deck-wrap">
         <div class="lbl">Попробуйте · реальные сигналы НИБ и АБМ, 2026</div>
