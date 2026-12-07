@@ -1294,31 +1294,24 @@ a { color: var(--fg); }
   .ng > [data-l]::before { content: attr(data-l) " · "; color: var(--muted); }
   .ng > .ng-k:first-of-type { border-top: 0; }
 }
-/* metric-card states — one block, identical in voc-dashboard/case.css and the «Итоги 2026» page; each page sets the --st-* tokens */
-.states { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.state { margin: 0; display: flex; flex-direction: column; gap: 14px; }
-.state figcaption { color: var(--st-text-2); font-size: 14px; line-height: 1.4; }
-.state figcaption b { display: block; margin-bottom: 4px; color: var(--st-fg); font-weight: 600; }
-.mcard { --tone: transparent; --glow-at: 0%; position: relative; display: flex; flex-direction: column; gap: 6px; padding: 18px 20px 20px; border-radius: 24px; overflow: hidden; color: var(--st-fg);
-  background: radial-gradient(ellipse 60% 70% at 100% 0, color-mix(in srgb, var(--tone) var(--glow-at), transparent), transparent), var(--st-surface); box-shadow: var(--st-edge); }
-.mcard--in { background: linear-gradient(160deg, var(--st-glass), transparent 70%), var(--st-surface); }
-.mcard--up { --tone: var(--st-good); --glow-at: 34%; }
-.mcard--down { --tone: var(--st-bad); --glow-at: 30%; }
-.mcard--crit { --tone: var(--st-bad); --glow-at: 56%; box-shadow: var(--st-edge), inset 0 0 0 1px color-mix(in srgb, var(--st-bad) 55%, transparent); }
-.mcard__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--st-text-2); font-size: 13px; }
-.mcard__value { font: 600 40px/1 var(--st-font-num); letter-spacing: -0.04em; }
-.mcard__plan { color: var(--st-text-2); font-size: 13px; }
-.mcard__plan em { font-style: normal; font-weight: 600; color: var(--st-fg); }
-.mcard--up .mcard__plan em { color: var(--st-good); }
-.mcard--down .mcard__plan em, .mcard--crit .mcard__plan em, .mcard--crit .mcard__value { color: var(--st-bad); }
-.mcard__tag, .mcard__badge { padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; line-height: 1.3; font-style: normal; white-space: nowrap; box-shadow: inset 0 0 0 1px var(--st-line); }
-.mcard__badge { background: var(--st-bad); color: #fff; box-shadow: none; }
-@media (prefers-reduced-motion: no-preference) { .mcard--crit { animation: st-crit-pulse 3.2s ease-in-out infinite; } }
-@keyframes st-crit-pulse { 50% { box-shadow: var(--st-edge), inset 0 0 0 1px color-mix(in srgb, var(--st-bad) 80%, transparent), 0 0 32px -10px var(--st-bad); } }
-@media (max-width: 860px) { .states { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* metric-card states — one block, identical in voc-dashboard/case.css and the «Итоги 2026» page; each page sets the --st-* tokens and which theme's shots show */
+.states { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 12px 12px 16px; border-radius: 24px; background: light-dark(#f5f5f7, #141416); box-shadow: var(--st-edge); }
+.state { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.state img { display: block; width: 100%; height: auto; border-radius: 8.1% / 12.2%; }
+.state figcaption { padding: 0 4px; color: var(--st-text-2); font-size: 14px; line-height: 1.4; }
+.state figcaption b { color: var(--st-fg); font-weight: 600; }
+.states-note { margin: 0; color: var(--st-text-2); font-size: 13px; line-height: 1.4; }
+@media (max-width: 860px) { .states { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 16px; } }
 @media (max-width: 560px) { .states { grid-template-columns: minmax(0, 1fr); } }
 /* end of metric-card states */
-.states { --st-surface: var(--surface); --st-edge: var(--surface-shadow), inset 0 0 0 1px var(--line); --st-line: var(--line); --st-fg: var(--fg); --st-text-2: var(--text-2); --st-bad: var(--red); --st-good: var(--green); --st-font-num: var(--font-num); --st-glass: color-mix(in srgb, #fff 8%, transparent); }
+.states, .states-note { --st-edge: var(--surface-shadow), inset 0 0 0 1px var(--line); --st-fg: var(--fg); --st-text-2: var(--text-2); }
+.states .shot--dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .shot--dark { display: block; }
+  :root:not([data-theme="light"]) .shot--light { display: none; }
+}
+:root[data-theme="dark"] .shot--dark { display: block; }
+:root[data-theme="dark"] .shot--light { display: none; }
 .drill .sec { font-style: normal; font-size: 12px; color: var(--muted); }
 .drill .sec::before { content: "раздел · "; }
 .bridge { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 16px 20px; border-radius: 24px; background: var(--surface); box-shadow: var(--surface-shadow), inset 0 0 0 1px var(--line); font-size: 14px; }
@@ -1404,7 +1397,8 @@ a { color: var(--fg); }
 
   <section class="section">
     <header><h2>Цвет и&nbsp;свечение растут <b>с&nbsp;силой просадки</b></h2><p class="sub">Цвет только у&nbsp;хорошего и&nbsp;плохого: всё, что в&nbsp;плане, остаётся нейтральным, чтобы глаз не&nbsp;цеплялся</p></header>
-    <div class="states"><figure class="state"><div class="mcard mcard--in"><div class="mcard__top"><span>VOC сегмента</span><i class="mcard__tag">В плане</i></div><b class="mcard__value">4,77</b><span class="mcard__plan">план 4,76 · <em>+0,01</em></span></div><figcaption><b>В плане</b>Нейтральное стекло: вмешиваться не&nbsp;нужно, взгляд идёт дальше</figcaption></figure><figure class="state"><div class="mcard mcard--up"><div class="mcard__top"><span>VOC сегмента</span><i class="mcard__tag">Выше плана</i></div><b class="mcard__value">4,84</b><span class="mcard__plan">план 4,76 · <em>+0,08</em></span></div><figcaption><b>Выше плана</b>Зелёный угол: видно, что сработало и&nbsp;что стоит повторить</figcaption></figure><figure class="state"><div class="mcard mcard--down"><div class="mcard__top"><span>VOC сегмента</span><i class="mcard__tag">Ниже плана</i></div><b class="mcard__value">4,71</b><span class="mcard__plan">план 4,76 · <em>−0,05</em></span></div><figcaption><b>Ниже плана</b>Мягкий красный: отклонение в&nbsp;пределах обычных колебаний, наблюдать</figcaption></figure><figure class="state"><div class="mcard mcard--crit"><div class="mcard__top"><span>VOC сегмента</span><i class="mcard__badge">Критично</i></div><b class="mcard__value">4,62</b><span class="mcard__plan">план 4,76 · <em>−0,14</em></span></div><figcaption><b>Критическое снижение</b>Плотный красный и&nbsp;бейдж: падение не&nbsp;похоже на&nbsp;шум, начинать с&nbsp;этой карточки</figcaption></figure></div>
+    <div class="states"><figure class="state"><img class="shot--dark" src="states-in-dark.webp" width="593" height="392" alt="Карточка VOC ММБ: 4,92, в плане" loading="lazy" decoding="async"><img class="shot--light" src="states-in-light.webp" width="593" height="392" alt="Карточка VOC ММБ: 4,92, в плане" loading="lazy" decoding="async"><figcaption><b>В плане</b> · нейтральное стекло</figcaption></figure><figure class="state"><img class="shot--dark" src="states-above-dark.webp" width="593" height="392" alt="Карточка VOC СБ: 4,90, выше плана, зелёное свечение в углу" loading="lazy" decoding="async"><img class="shot--light" src="states-above-light.webp" width="593" height="392" alt="Карточка VOC СБ: 4,90, выше плана, зелёное свечение в углу" loading="lazy" decoding="async"><figcaption><b>Выше плана</b> · зелёный угол</figcaption></figure><figure class="state"><img class="shot--dark" src="states-below-dark.webp" width="593" height="392" alt="Карточка VOC СБ: 4,87, ниже плана, красное свечение в углу" loading="lazy" decoding="async"><img class="shot--light" src="states-below-light.webp" width="593" height="392" alt="Карточка VOC СБ: 4,87, ниже плана, красное свечение в углу" loading="lazy" decoding="async"><figcaption><b>Ниже плана</b> · красный угол</figcaption></figure><figure class="state"><img class="shot--dark" src="states-few-dark.webp" width="593" height="392" alt="Карточка VOC КИБ: 4,83 по&nbsp;12 оценкам, статус ниже плана без свечения" loading="lazy" decoding="async"><img class="shot--light" src="states-few-light.webp" width="593" height="392" alt="Карточка VOC КИБ: 4,83 по&nbsp;12 оценкам, статус ниже плана без свечения" loading="lazy" decoding="async"><figcaption><b>Мало оценок</b> · без свечения</figcaption></figure></div>
+    <p class="states-note">Есть и&nbsp;«Сильно ниже плана» с&nbsp;плотным свечением, в&nbsp;демо-данных такого случая нет</p>
   </section>
 
   <section class="section">
